@@ -1,0 +1,109 @@
+🛠️ GUIDE D'INSTALLATION - CHATBOT ESIC
+=======================================
+
+📋 PRÉREQUIS OBLIGATOIRES
+-------------------------
+• Python 3.8+ : https://www.python.org/downloads/
+• Node.js 14+ : https://nodejs.org/
+• XAMPP : https://www.apachefriends.org/ (pour MySQL)
+
+🔍 VÉRIFICATION :
+python --version  → Doit afficher Python 3.8+
+node --version   → Doit afficher v14+
+npm --version    → Doit afficher la version
+
+🚀 INSTALLATION COMPLÈTE EN 5 ÉTAPES
+------------------------------------
+
+ÉTAPE 1 : DÉMARRER LA BASE DE DONNÉES
+-------------------------------------
+1. Ouvrez XAMPP
+2. Démarrez "Apache" et "MySQL" (boutons Start)
+3. Allez sur : http://localhost/phpmyadmin
+4. Créez une base "chatbot_campus"
+
+ÉTAPE 2 : CONFIGURER LA BASE
+----------------------------
+1. Dans phpMyAdmin, cliquez sur "chatbot_campus"
+2. Onglet "SQL"
+3. Copiez-collez le contenu de : backend/database_setup.sql
+4. Cliquez "Exécuter"
+
+ÉTAPE 3 : INSTALLER LE BACKEND
+------------------------------
+# Terminal 1
+cd backend
+pip install flask flask-cors scikit-learn numpy pandas scipy flask-limiter mysql-connector-python
+python app.py
+
+→ Doit afficher : "🗃️ BASE DE DONNÉES MYSQL CONNECTÉE"
+
+ÉTAPE 4 : INSTALLER LE FRONTEND
+-------------------------------
+# Terminal 2  
+cd frontend
+npm install
+npm start
+
+→ L'application s'ouvre sur : http://localhost:3001
+
+ÉTAPE 5 : TESTER
+----------------
+1. Posez "Bonjour" → Réponse de salutation
+2. Posez "Bibliothèque" → Réponse depuis MySQL
+3. Cliquez "📊 Dashboard" → Voir les analytics
+
+🧪 TESTS DE VALIDATION OBLIGATOIRES
+----------------------------------
+
+TEST 1 - BACKEND :
+http://localhost:5000/api/health
+→ Doit afficher : {"status": "OK", "database": "✅ Connecté"}
+
+TEST 2 - MYSQL :
+http://localhost:5000/api/analytics
+→ Doit afficher les statistiques avec "database": "MySQL"
+
+TEST 3 - SÉCURITÉ :
+http://localhost:5000/api/security/info
+→ Doit afficher "security_status": "🛡️ ACTIVÉE"
+
+TEST 4 - CHATBOT :
+http://localhost:3001
+→ "bibliothèque" → Doit donner les horaires complets
+
+❌ DÉPANNAGE - SOLUTIONS GARANTIES
+---------------------------------
+
+PROBLÈME : "Module non trouvé"
+SOLUTION :
+pip install --force-reinstall mysql-connector-python
+
+PROBLÈME : "MySQL connection error"
+SOLUTION :
+• Vérifier que XAMPP MySQL est DÉMARRÉ (vert)
+• Vérifier le mot de passe dans backend/app.py
+
+PROBLÈME : "Port déjà utilisé"
+SOLUTION :
+• backend/app.py → changer port=5000 en port=5001
+• frontend/package.json → changer "start": "set PORT=3001..."
+
+📁 STRUCTURE EXACTE DU PROJET
+-----------------------------
+chatbotesic/
+├── backend/               # Serveur Python
+├──  data/                 # Fichiers de données
+├── frontend/             # Application React
+└── data/                 # Fichiers de données
+
+
+
+📞 SUPPORT URGENT
+----------------
+Si installation échoue :
+1. Vérifier que MySQL est démarré dans XAMPP
+2. Exécuter database_setup.sql dans phpMyAdmin
+3. Relancer pip install mysql-connector-python
+
+✅ FÉLICITATIONS ! Le chatbot est maintenant opérationnel.

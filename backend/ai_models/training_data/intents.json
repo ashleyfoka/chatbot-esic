@@ -1,0 +1,92 @@
+{
+  "intents": [
+    {
+      "tag": "horaires",
+      "patterns": [
+        "horaire",
+        "horaires",
+        "heure",
+        "heures",
+        "ouvert",
+        "ouverture",
+        "ferme",
+        "fermeture",
+        "quand ouvre",
+        "quand ferme",
+        "à quelle heure",
+        "heures d'ouverture",
+        "c'est ouvert",
+        "c'est fermé",
+        "bibliothèque",
+        "resto",
+        "restaurant",
+        "scolarité",
+        "scolarite"
+      ],
+      "responses": ["horaires"]
+    },
+    {
+      "tag": "contacts",
+      "patterns": [
+        "contact",
+        "contacts",
+        "téléphone",
+        "telephone",
+        "mail",
+        "email",
+        "courriel",
+        "numero",
+        "numéro",
+        "joindre",
+        "contacter",
+        "coordonnées",
+        "coordonnees",
+        "adresse"
+      ],
+      "responses": ["contacts"]
+    },
+    {
+      "tag": "formations",
+      "patterns": [
+        "formation",
+        "formations",
+        "cours",
+        "étude",
+        "etude",
+        "filière",
+        "filiere",
+        "programme",
+        "data science",
+        "cybersécurité",
+        "cybersecurite",
+        "management",
+        "gestion"
+      ],
+      "responses": ["formations"]
+    },
+    {
+      "tag": "salutation",
+      "patterns": [
+        "bonjour",
+        "salut",
+        "coucou",
+        "hello",
+        "bonsoir",
+        "hey",
+        "yo",
+        "salutations"
+      ],
+      "responses": ["salutation"]
+    },
+    {
+      "tag": "remerciement",
+      "patterns": [
+        "merci",
+        "thanks",
+        "remerci",
+        "gratitude"
+      ],
+      "responses": ["remerciement"]
+    }
+  ]
+}

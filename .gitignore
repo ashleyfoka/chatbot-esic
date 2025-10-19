@@ -1,0 +1,6 @@
+Frontend/node_modules/
+backend/__pycache__/
+*.db
+data/
+Backend/conversations.json
+data/
